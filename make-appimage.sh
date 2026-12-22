@@ -20,6 +20,7 @@ mkdir -p ./AppDir/bin
 cp -a /opt/wechat/. ./AppDir/bin/
 runtime=./AppDir/bin/RadiumWMPF/runtime
 mv "$runtime/crashpad_handler" "$runtime/crashpad_handler.wmpf"
+mv "$runtime/WeChatAppEx" "$runtime/WeChatAppEx.bin"
 
 # Deploy dependencies
 quick-sharun ./AppDir/bin/* \
@@ -30,6 +31,25 @@ quick-sharun ./AppDir/bin/* \
 	/usr/lib/libxcb-render-util.so.0
 
 ln -s crashpad_handler.wmpf "$runtime/crashpad_handler"
+
+# WeChat does not forward browser flags. Consume the option in AppRun and
+# pass it to the nested browser after quick-sharun has wrapped its binary.
+cat > ./AppDir/bin/05-wechat.hook <<'EOF'
+if [ "${1-}" = --no-sandbox ]; then
+	export WECHAT_NO_SANDBOX=1
+	shift
+fi
+EOF
+
+cat > "$runtime/WeChatAppEx" <<'EOF'
+#!/bin/sh
+if [ "${WECHAT_NO_SANDBOX:-0}" = 1 ]; then
+	set -- --no-sandbox "$@"
+fi
+exec "${0%/*}/WeChatAppEx.bin" "$@"
+EOF
+chmod +x "$runtime/WeChatAppEx"
+
 sed -i -e "s|^Exec=.*|Exec=wechat %U|" -e "s|^Icon=.*|Icon=wechat|" \
 	-e "s|^Categories=.*|Categories=Network;InstantMessaging;|" ./AppDir/wechat.desktop
 
