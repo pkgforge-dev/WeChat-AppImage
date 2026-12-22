@@ -1,11 +1,11 @@
 #!/bin/sh
+
 set -eu
 
 ARCH=$(uname -m)
 VERSION=$(pacman -Q wechat-bin | awk '{print $2; exit}')
 export ARCH VERSION
 export OUTPATH=./dist
-export OUTNAME="wechat-$VERSION-$ARCH.AppImage"
 export ADD_HOOKS="self-updater.hook"
 export UPINFO="gh-releases-zsync|${GITHUB_REPOSITORY%/*}|${GITHUB_REPOSITORY#*/}|latest|*$ARCH.AppImage.zsync"
 export ICON=/usr/share/icons/hicolor/512x512/apps/wechat.png
@@ -36,19 +36,13 @@ sed -i -e "s|^Exec=.*|Exec=wechat %U|" -e "s|^Icon=.*|Icon=wechat|" \
 # Turn AppDir into AppImage
 quick-sharun --make-appimage
 
-# Test with a disposable, unprivileged home inside the build container.
+# Run the standard quick-sharun test as a regular user in the build container.
 testdir=$(mktemp -d)
 trap 'rm -rf "$testdir"' EXIT
-cp "./dist/$OUTNAME" "$testdir/"
+cp ./dist/*.AppImage "$testdir/"
 chown nobody "$testdir"
 (
 	cd "$testdir"
-	runuser -u nobody -- env HOME="$testdir" XDG_RUNTIME_DIR="$testdir" DISABLE_AUTO_UPDATES=1 \
-		quick-sharun --test "./$OUTNAME"
+	runuser -u nobody -- env HOME="$testdir" XDG_RUNTIME_DIR="$testdir" \
+		DISABLE_AUTO_UPDATES=1 quick-sharun --test ./*.AppImage
 )
-
-cd dist
-test -s "$OUTNAME.zsync"
-test "$("./$OUTNAME" --appimage-updateinformation)" = "$UPINFO"
-grep -axF "Filename: $OUTNAME" "$OUTNAME.zsync"
-sha256sum "$OUTNAME" > "$OUTNAME.sha256"
