@@ -21,6 +21,10 @@
 
 Unofficial AppImage of WeChat for Linux, packaged from [wechat-bin](https://aur.archlinux.org/packages/wechat-bin) with [quick-sharun](https://github.com/pkgforge-dev/Anylinux-AppImages/blob/main/useful-tools/quick-sharun.sh).
 
+**Why another AppImage?**
+
+Tencent’s [official AppImage](https://linux.weixin.qq.com/) uses `pkexec` to install WeChat under `/opt/wechat-appimage`. Credit to the team for making the *installer* portable. This one just runs WeChat.
+
 **This AppImage bundles its dependencies and can run on older and musl-based Linux distributions.**
 
 Thanks to [uruntime](https://github.com/VHSgunzo/uruntime), it can also run without FUSE.
