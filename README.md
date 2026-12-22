@@ -29,6 +29,8 @@ Tencent’s [official AppImage](https://linux.weixin.qq.com/) uses `pkexec` to i
 
 Thanks to [uruntime](https://github.com/VHSgunzo/uruntime), it can also run without FUSE.
 
+If an outer sandbox conflicts with WeChat’s embedded browser, pass `--no-sandbox` as the first argument or set `WECHAT_NO_SANDBOX=1` to disable Chromium’s sandbox.
+
 The built-in self-updater asks for permission to check for updates and uses [AppImageUpdate](https://github.com/pkgforge-dev/AppImageUpdate) for delta updates.
 
 Update checks are disabled by default when an AppImage manager such as [AM](https://github.com/ivan-hc/AM), [Soar](https://github.com/pkgforge/soar) or [dbin](https://github.com/xplshn/dbin) is present.
