@@ -2,9 +2,9 @@
 
 # WeChat-AppImage 🐧
 
-[![GitHub Downloads](https://img.shields.io/github/downloads/sorubedo/WeChat-AppImage/total?logo=github&label=GitHub%20Downloads)](https://github.com/sorubedo/WeChat-AppImage/releases/latest)
-[![CI Build Status](https://github.com/sorubedo/WeChat-AppImage/actions/workflows/appimage.yml/badge.svg)](https://github.com/sorubedo/WeChat-AppImage/actions/workflows/appimage.yml)
-[![Latest Stable Release](https://img.shields.io/github/v/release/sorubedo/WeChat-AppImage)](https://github.com/sorubedo/WeChat-AppImage/releases/latest)
+[![GitHub Downloads](https://img.shields.io/github/downloads/pkgforge-dev/WeChat-AppImage/total?logo=github&label=GitHub%20Downloads)](https://github.com/pkgforge-dev/WeChat-AppImage/releases/latest)
+[![CI Build Status](https://github.com/pkgforge-dev/WeChat-AppImage/actions/workflows/appimage.yml/badge.svg)](https://github.com/pkgforge-dev/WeChat-AppImage/actions/workflows/appimage.yml)
+[![Latest Stable Release](https://img.shields.io/github/v/release/pkgforge-dev/WeChat-AppImage)](https://github.com/pkgforge-dev/WeChat-AppImage/releases/latest)
 
 <p align="center">
   <img src="https://res.wx.qq.com/a/wx_fed/assets/res/OTE0YTAw.png" width="128" />
@@ -13,7 +13,7 @@
 
 | Latest Stable Release | Upstream URL |
 | :---: | :---: |
-| [Click here](https://github.com/sorubedo/WeChat-AppImage/releases/latest) | [Click here](https://linux.weixin.qq.com/) |
+| [Click here](https://github.com/pkgforge-dev/WeChat-AppImage/releases/latest) | [Click here](https://linux.weixin.qq.com/) |
 
 </div>
 
