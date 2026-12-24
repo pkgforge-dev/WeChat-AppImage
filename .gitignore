@@ -2,6 +2,11 @@
 !/AppDir/bin/
 /AppDir/bin/*
 !/AppDir/bin/05-wechat.hook
+!/AppDir/bin/RadiumWMPF/
+/AppDir/bin/RadiumWMPF/*
+!/AppDir/bin/RadiumWMPF/runtime/
+/AppDir/bin/RadiumWMPF/runtime/*
+!/AppDir/bin/RadiumWMPF/runtime/WeChatAppEx
 !/AppDir/wechat.desktop
 !/AppDir/wechat.png
 /dist/

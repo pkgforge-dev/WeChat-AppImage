@@ -12,11 +12,6 @@ export STRACE_BINARY=wechat
 export DEPLOY_CHROMIUM=1
 export DEPLOY_PULSE=1
 
-# The browser ships its own, different crash handler.
-runtime=./AppDir/bin/RadiumWMPF/runtime
-mv "$runtime/crashpad_handler" "$runtime/crashpad_handler.wmpf"
-mv "$runtime/WeChatAppEx" "$runtime/WeChatAppEx.bin"
-
 # Deploy dependencies
 quick-sharun ./AppDir/bin/* \
 	/usr/lib/libgtk-3.so.0 \
@@ -25,16 +20,9 @@ quick-sharun ./AppDir/bin/* \
 	/usr/lib/libxcb-keysyms.so.1 \
 	/usr/lib/libxcb-render-util.so.0
 
+runtime=./AppDir/bin/RadiumWMPF/runtime
 ln -s crashpad_handler.wmpf "$runtime/crashpad_handler"
-
-# WeChat does not forward browser flags to the nested browser.
-cat > "$runtime/WeChatAppEx" <<'EOF'
-#!/bin/sh
-if [ "${WECHAT_NO_SANDBOX:-0}" = 1 ]; then
-	set -- --no-sandbox "$@"
-fi
-exec "${0%/*}/WeChatAppEx.bin" "$@"
-EOF
+# Keep the wrapper out of quick-sharun's executable scan.
 chmod +x "$runtime/WeChatAppEx"
 
 # Turn AppDir into AppImage

@@ -35,4 +35,9 @@ bsdtar -xf "$tmp/wechat.deb" -C "$tmp" control.tar.xz data.tar.xz
 version=$(bsdtar -xOf "$tmp/control.tar.xz" ./control |
 	awk '$1 == "Version:" {print $2; exit}')
 echo "${version:?Missing WeChat version}" > ~/version
-bsdtar -xf "$tmp/data.tar.xz" -C ./AppDir/bin --strip-components 3 ./opt/wechat
+
+# Preserve our launcher and distinguish the browser's crash handler from WeChat's.
+bsdtar -xf "$tmp/data.tar.xz" -C ./AppDir/bin --strip-components 3 \
+	-s ',/RadiumWMPF/runtime/WeChatAppEx$,~.bin,' \
+	-s ',/RadiumWMPF/runtime/crashpad_handler$,~.wmpf,' \
+	./opt/wechat

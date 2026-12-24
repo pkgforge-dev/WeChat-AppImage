@@ -1,0 +1,5 @@
+#!/bin/sh
+if [ "${WECHAT_NO_SANDBOX:-0}" = 1 ]; then
+	set -- --no-sandbox "$@"
+fi
+exec "${0%/*}/WeChatAppEx.bin" "$@"
