@@ -7,7 +7,7 @@
 [![Latest Stable Release](https://img.shields.io/github/v/release/pkgforge-dev/WeChat-AppImage)](https://github.com/pkgforge-dev/WeChat-AppImage/releases/latest)
 
 <p align="center">
-  <img src="https://res.wx.qq.com/a/wx_fed/assets/res/OTE0YTAw.png" width="128" />
+  <img src="AppDir/wechat.png" width="128" />
 </p>
 
 
@@ -19,7 +19,7 @@
 
 ---
 
-Unofficial AppImage of WeChat for Linux, packaged from [wechat-bin](https://aur.archlinux.org/packages/wechat-bin) with [quick-sharun](https://github.com/pkgforge-dev/Anylinux-AppImages/blob/main/useful-tools/quick-sharun.sh).
+Unofficial AppImage of WeChat for Linux, packaged from [Tencent’s Linux download](https://linux.weixin.qq.com/) with [quick-sharun](https://github.com/pkgforge-dev/Anylinux-AppImages/blob/main/useful-tools/quick-sharun.sh).
 
 **Why another AppImage?**
 

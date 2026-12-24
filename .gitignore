@@ -1,5 +1,9 @@
-/AppDir/
+/AppDir/*
+!/AppDir/bin/
+/AppDir/bin/*
+!/AppDir/bin/05-wechat.hook
+!/AppDir/wechat.desktop
+!/AppDir/wechat.png
 /dist/
 /_test-app/
-/wechat-bin/
 *.AppImage*

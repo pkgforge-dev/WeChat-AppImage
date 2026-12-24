@@ -1,0 +1,12 @@
+[Desktop Entry]
+StartupWMClass=wechat
+Name=wechat
+Name[zh_CN]=微信
+Exec=wechat %U
+StartupNotify=true
+Terminal=false
+Icon=wechat
+Type=Application
+Categories=Network;InstantMessaging;
+Comment=Wechat Desktop
+Comment[zh_CN]=微信桌面版

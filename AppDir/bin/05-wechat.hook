@@ -1,0 +1,4 @@
+if [ "${1-}" = --no-sandbox ]; then
+	export WECHAT_NO_SANDBOX=1
+	shift
+fi

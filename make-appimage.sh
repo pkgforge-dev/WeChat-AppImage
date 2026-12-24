@@ -3,21 +3,16 @@
 set -eu
 
 ARCH=$(uname -m)
-VERSION=$(pacman -Q wechat-bin | awk '{print $2; exit}')
-export ARCH VERSION
+export ARCH
 export OUTPATH=./dist
 export ADD_HOOKS="self-updater.hook"
 export UPINFO="gh-releases-zsync|${GITHUB_REPOSITORY%/*}|${GITHUB_REPOSITORY#*/}|latest|*$ARCH.AppImage.zsync"
-export ICON=/usr/share/icons/hicolor/512x512/apps/wechat.png
-export DESKTOP=/usr/share/applications/wechat.desktop
 export MAIN_BIN=wechat
 export STRACE_BINARY=wechat
 export DEPLOY_CHROMIUM=1
 export DEPLOY_PULSE=1
 
-# Keep the non-FHS layout. The browser ships its own, different crash handler.
-mkdir -p ./AppDir/bin
-cp -a /opt/wechat/. ./AppDir/bin/
+# The browser ships its own, different crash handler.
 runtime=./AppDir/bin/RadiumWMPF/runtime
 mv "$runtime/crashpad_handler" "$runtime/crashpad_handler.wmpf"
 mv "$runtime/WeChatAppEx" "$runtime/WeChatAppEx.bin"
@@ -32,15 +27,7 @@ quick-sharun ./AppDir/bin/* \
 
 ln -s crashpad_handler.wmpf "$runtime/crashpad_handler"
 
-# WeChat does not forward browser flags. Consume the option in AppRun and
-# pass it to the nested browser after quick-sharun has wrapped its binary.
-cat > ./AppDir/bin/05-wechat.hook <<'EOF'
-if [ "${1-}" = --no-sandbox ]; then
-	export WECHAT_NO_SANDBOX=1
-	shift
-fi
-EOF
-
+# WeChat does not forward browser flags to the nested browser.
 cat > "$runtime/WeChatAppEx" <<'EOF'
 #!/bin/sh
 if [ "${WECHAT_NO_SANDBOX:-0}" = 1 ]; then
@@ -49,9 +36,6 @@ fi
 exec "${0%/*}/WeChatAppEx.bin" "$@"
 EOF
 chmod +x "$runtime/WeChatAppEx"
-
-sed -i -e "s|^Exec=.*|Exec=wechat %U|" -e "s|^Icon=.*|Icon=wechat|" \
-	-e "s|^Categories=.*|Categories=Network;InstantMessaging;|" ./AppDir/wechat.desktop
 
 # Turn AppDir into AppImage
 quick-sharun --make-appimage
